@@ -1,11 +1,27 @@
 import { defineConfig, devices } from "@playwright/test";
 
-const browserProject = process.env.CI
-  ? { name: "chromium", use: { ...devices["Desktop Chrome"] } }
-  : {
-      name: "edge",
-      use: { ...devices["Desktop Edge"], channel: "msedge" },
-    };
+const browserProjects = process.env.CI
+  ? [
+      { name: "chromium", use: { ...devices["Desktop Chrome"] } },
+      {
+        name: "chromium-no-js",
+        use: { ...devices["Desktop Chrome"], javaScriptEnabled: false },
+      },
+    ]
+  : [
+      {
+        name: "edge",
+        use: { ...devices["Desktop Edge"], channel: "msedge" },
+      },
+      {
+        name: "edge-no-js",
+        use: {
+          ...devices["Desktop Edge"],
+          channel: "msedge",
+          javaScriptEnabled: false,
+        },
+      },
+    ];
 
 export default defineConfig({
   testDir: "./tests/e2e",
@@ -21,5 +37,5 @@ export default defineConfig({
     reuseExistingServer: false,
     timeout: 120_000,
   },
-  projects: [browserProject],
+  projects: browserProjects,
 });

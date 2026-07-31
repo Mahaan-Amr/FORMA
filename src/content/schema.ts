@@ -18,10 +18,19 @@ const serviceSchema = z.object({
 export type Project = z.infer<typeof projectSchema>;
 export type Service = z.infer<typeof serviceSchema>;
 
+const projectStatusLabels: Record<Project["contentStatus"], string | null> = {
+  demo: "محتوای نمایشی — در انتظار جایگزینی",
+  verified: null,
+};
+
 export function parseProjects(input: unknown): Project[] {
   return z.array(projectSchema).parse(input);
 }
 
 export function parseServices(input: unknown): Service[] {
   return z.array(serviceSchema).parse(input);
+}
+
+export function getProjectStatusLabel(project: Project): string | null {
+  return projectStatusLabels[project.contentStatus];
 }
